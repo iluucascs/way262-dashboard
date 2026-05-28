@@ -40,7 +40,7 @@ export default function PainelComplementar1() {
                     <td className="text-[10px] max-w-[120px] truncate">{p.eventoGerador}</td>
                     <td className="text-[10px]">{p.baseContratual}</td>
                     <td className="text-[10px]">{p.riscoAlocado}</td>
-                    <td className="text-right font-medium">{Number(p.valorEstimado).toLocaleString('pt-BR')}</td>
+                    <td className="text-right font-medium">{p.valorEstimado.replace(/\B(?=(\d{3})+(?!\d))/g, '.')}</td>
                     <td className="text-center">{p.impactoTarifa}</td>
                     <td className="text-[10px]">{p.estrategia}</td>
                     <td><StatusBadge status={p.status} /></td>
