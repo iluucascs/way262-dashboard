@@ -19,8 +19,9 @@ const situacaoColor: Record<string, string> = {
 };
 
 export default function PainelComplementar2() {
-  const totalPassivos = passivosData.reduce((acc, p) => acc + Number(p.valorEstimado), 0);
-  const totalProvisao = passivosData.reduce((acc, p) => acc + Number(p.provisaoContabil), 0);
+  const fmt = (v: string) => Number(v.replace(/\./g, '')).toLocaleString('pt-BR');
+  const totalPassivos = passivosData.reduce((acc, p) => acc + Number(p.valorEstimado.replace(/\./g, '')), 0);
+  const totalProvisao = passivosData.reduce((acc, p) => acc + Number(p.provisaoContabil.replace(/\./g, '')), 0);
 
   return (
     <div className="space-y-4">
@@ -265,7 +266,7 @@ export default function PainelComplementar2() {
                     <td className="text-[10px] font-medium max-w-[80px] truncate">{s.item}</td>
                     <td className="text-[10px]">{s.tipo}</td>
                     <td className="text-[10px]">{s.seguradora}</td>
-                    <td className="text-right text-[10px] font-medium">{Number(s.cobertura).toLocaleString('pt-BR')}</td>
+                    <td className="text-right text-[10px] font-medium">{fmt(s.cobertura)}</td>
                     <td className="text-[10px]">{s.vigencia}</td>
                     <td><StatusBadge status={s.status} /></td>
                   </tr>
@@ -335,11 +336,11 @@ export default function PainelComplementar2() {
                   <tr key={i}>
                     <td className="font-medium text-[10px]">{p.categoria}</td>
                     <td className="text-[10px]">{p.descricao}</td>
-                    <td className="text-right text-[10px]">{Number(p.valorEstimado).toLocaleString('pt-BR')}</td>
+                    <td className="text-right text-[10px]">{fmt(p.valorEstimado)}</td>
                     <td><RiskBadge level={p.probabilidade} /></td>
                     <td><RiskBadge level={p.impacto} /></td>
                     <td><StatusBadge status={p.status} /></td>
-                    <td className="text-right text-[10px]">{Number(p.provisaoContabil).toLocaleString('pt-BR')}</td>
+                    <td className="text-right text-[10px]">{fmt(p.provisaoContabil)}</td>
                   </tr>
                 ))}
                 <tr className="font-bold bg-gray-100">
