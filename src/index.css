@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    @apply bg-gray-100 text-gray-800 antialiased;
+    font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    margin: 0;
+  }
+  #root {
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  .panel-card {
+    @apply bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden;
+  }
+  .panel-header {
+    @apply bg-[#1a2744] text-white px-4 py-2.5 text-sm font-bold uppercase tracking-wide;
+  }
+  .panel-header-alt {
+    @apply bg-[#2c5282] text-white px-4 py-2.5 text-sm font-bold uppercase tracking-wide;
+  }
+  .data-table {
+    @apply w-full text-xs border-collapse;
+  }
+  .data-table th {
+    @apply bg-[#1a2744] text-white px-2 py-1.5 text-left font-semibold border border-[#2a3a5c] whitespace-nowrap;
+  }
+  .data-table td {
+    @apply px-2 py-1.5 border border-gray-200 whitespace-nowrap;
+  }
+  .data-table tr:nth-child(even) td {
+    @apply bg-gray-50;
+  }
+  .data-table tr:hover td {
+    @apply bg-blue-50;
+  }
+}
